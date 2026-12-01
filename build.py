@@ -20,7 +20,7 @@ EMAIL = "mzedigital1@gmail.com"   # shown on Contact page + footer; contact form
 FORM_ENDPOINT = ""      # e.g. "https://formspree.io/f/xxxxxxx" — empty = front-end confirmation only
 NEWSLETTER_ENDPOINT = ""  # optional form endpoint for the newsletter box
 SUBSTACK_URL = ""       # e.g. "https://<your-publication>.substack.com" — Insights page + newsletter box link here
-KSE_URL = ""            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
+KSE_URL = "https://www.kse-sentinel.com/"            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
 
 ADDRESS_LINES = ["Suite #408, 4th Floor, Silver Trade Tower", "Off JS Bank, Block 13-A",
                  "Gulshan-e-Iqbal, Karachi 75300", "Pakistan"]
