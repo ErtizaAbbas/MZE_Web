@@ -21,6 +21,7 @@ FORM_ENDPOINT = ""      # e.g. "https://formspree.io/f/xxxxxxx" — empty = fron
 NEWSLETTER_ENDPOINT = ""  # optional form endpoint for the newsletter box
 SUBSTACK_URL = ""       # e.g. "https://<your-publication>.substack.com" — Insights page + newsletter box link here
 KSE_URL = "https://www.kse-sentinel.com/"
+CF_ANALYTICS_TOKEN = ""  # Cloudflare Web Analytics site token (dashboard: Analytics & Logs > Web Analytics > Manage site). Empty = no snippet.
 SBTE_LOGO = "assets/img/partners/sbte.png"          # put the official SBTE logo file in assets/img/partners/ and set e.g. "assets/img/partners/sbte.png"
 SBTE_NOTIF = "SBTE/CCRD/2026/060"
 SBTE_DATE = "27 November 2026"            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
@@ -102,7 +103,7 @@ def head(title, desc, page, extra_head=""):
 <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-{extra_head}</head>
+{extra_head}{('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + CF_ANALYTICS_TOKEN + '"}\'></script>' + chr(10)) if CF_ANALYTICS_TOKEN else ''}</head>
 <body data-page="{page}">
 <a href="#main" class="skip-link">Skip to content</a>
 <header class="site-header">
@@ -728,7 +729,7 @@ write("products.html", products)
 
 # ============================================================== COURSES (courses.html)
 from urllib.parse import quote as _q
-WA_PK = "923130721042"
+WA_PK = "923331235110"   # main course WhatsApp number
 def wa(text):
     return f"https://wa.me/{WA_PK}?text={_q(text)}"
 WA_REGISTER = wa("Assalam o Alaikum, I would like to register for the Professional Course in Financial Markets Trading and Analysis. Please share the next batch date, fees and instalment options.")
@@ -1092,7 +1093,7 @@ courses = head("Trading and Investment Course in Pakistan | MZE Digital",
       <div class="btn-row" style="flex-direction:column;align-items:stretch">{wa_btn(WA_REGISTER, "Register on WhatsApp", "btn btn--light")}{wa_btn(WA_CALL, "Book a one-to-one call", "btn btn--outline-light")}</div>
     </div>
     <div class="contact-strip reveal">
-      <span><b>WhatsApp</b> <a href="https://wa.me/923130721042" target="_blank" rel="noopener">+92 313 0721042</a> (Pakistan) · <a href="https://wa.me/6598176016" target="_blank" rel="noopener">+65 9817 6016</a> (Singapore)</span>
+      <span><b>WhatsApp for course details</b> <a href="https://wa.me/923331235110" target="_blank" rel="noopener">+92 333 1235110</a> (Pakistan, main) · <a href="https://wa.me/923067119555" target="_blank" rel="noopener">+92 306 7119555</a> (Pakistan) · <a href="https://wa.me/6598176016" target="_blank" rel="noopener">+65 9817 6016</a> (Singapore)</span>
       <span><b>Email</b> <a href="mailto:{EMAIL}">{EMAIL}</a></span>
     </div>
     <p class="disclaimer">This course is for education only. It does not provide investment advice or recommendations to buy or sell any security, currency or commodity, and it does not promise profits. Trading and investing involve risk, including the loss of capital; leveraged products can lose money more quickly than unleveraged ones. All practical work uses demo accounts. Past and back-tested results do not predict future results. Learners who choose to trade should use only brokers and exchanges licensed or authorised in Pakistan.</p>
