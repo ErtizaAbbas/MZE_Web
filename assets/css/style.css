@@ -716,3 +716,16 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--graphit
 /* v1.8.1: partner note kept secondary */
 .recognition-note { font-weight: 400 !important; color: var(--muted) !important; font-size: .85rem !important; margin-top: 4px !important; }
 .recognition-partners b { font-weight: 700; }
+/* ---------- v1.9: 24/7 course enquiries line ---------- */
+.contact-hot { position: relative; background: var(--charcoal); color: #fff; border-radius: var(--radius); padding: 26px 26px 22px; margin-bottom: 28px; border: 2px solid var(--gold); box-shadow: 0 14px 34px rgba(22,23,26,.18); }
+.contact-hot small { display: block; color: var(--gold); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .74rem; }
+.contact-hot .hot-num { display: block; color: #fff; font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 600; letter-spacing: -.01em; margin: 6px 0 8px; }
+.contact-hot .hot-num:hover { color: var(--gold); }
+.contact-hot p { color: rgba(255,255,255,.78); font-size: .92rem; margin: 0 0 16px; }
+.contact-hot .btn--primary { background: var(--gold); color: var(--ink); }
+.contact-hot .btn--primary:hover { background: #fff; }
+.contact-hot .btn--ghost { color: #fff; border-color: rgba(255,255,255,.35); background: transparent; }
+.contact-hot .btn--ghost:hover { border-color: #fff; }
+.hot-badge { position: absolute; top: 18px; right: 18px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 20px; animation: hotpulse 2.4s ease-in-out infinite; }
+@keyframes hotpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,165,78,.55); } 50% { box-shadow: 0 0 0 8px rgba(201,165,78,0); } }
+@media (prefers-reduced-motion: reduce) { .hot-badge { animation: none; } }
