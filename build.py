@@ -64,8 +64,8 @@ def icon(name, cls=""):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>')
 ARROW = icon("arrow")
 
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("products.html", "Products"),
-       ("projects.html", "Projects"), ("about.html", "About"), ("team.html", "Team"),
+NAV = [("index.html", "Home"), ("services.html", "Services"), ("courses.html", "Courses"),
+       ("products.html", "Products"), ("about.html", "About"), ("team.html", "Team"),
        ("blog.html", "Insights"), ("contact.html", "Contact")]
 PAGES = []  # collected for the sitemap
 
@@ -133,7 +133,7 @@ def footer():
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li><li><a href="products.html">KSE Sentinel</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Insights</a></li><li><a href="contact.html">Contact</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li><li><a href="courses.html">Courses</a></li><li><a href="products.html">KSE Sentinel</a></li><li><a href="projects.html">Projects</a></li><li><a href="blog.html">Insights</a></li><li><a href="contact.html">Contact</a></li></ul>
       </div>
       <div>
         <h4>Head office</h4>
@@ -414,6 +414,17 @@ home = head("MZE Digital — Strategy, Skills & Technology",
   </div>
 </section>
 
+
+<section class="section--tight course-band">
+  <div class="container">
+    <a class="course-banner reveal" href="courses.html">
+      <div><span class="eyebrow">New course · Karachi &amp; online</span>
+        <h2>Professional Course in Financial Markets Trading and Analysis</h2>
+        <p>6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills · for beginners, experienced and advanced traders.</p></div>
+      <span class="btn btn--light">View the course {ARROW}</span>
+    </a>
+  </div>
+</section>
 {partners_section()}
 
 <section class="section section--dark" style="position:relative;overflow:hidden">
@@ -680,7 +691,7 @@ products = head("Products — MZE Digital", "KSE Sentinel, training programmes a
   <div class="container">
     <div class="section-head center reveal"><span class="eyebrow">Training &amp; mentorship</span><h2>Programmes</h2><p class="lead">Practical, evidence-based programmes for individuals, teams and institutions. Formats and fees are tailored to each engagement.</p></div>
     <div class="grid grid-2 programmes">
-      <div class="card price-card reveal"><span class="tag">Individuals</span><h3>Trading &amp; Investment Mentorship</h3><p>One-to-one guidance on process, discipline and risk, drawing on 80+ students mentored worldwide.</p><ul class="ticks"><li>Personal trading plan</li><li>Risk &amp; position sizing</li><li>Ongoing review sessions</li></ul><a class="btn btn--ghost" href="contact.html">Enquire</a></div>
+      <div class="card price-card reveal"><span class="tag">Individuals</span><h3>Trading &amp; Investment Mentorship</h3><p>One-to-one guidance on process, discipline and risk, drawing on 80+ students mentored worldwide.</p><ul class="ticks"><li>Personal trading plan</li><li>Risk &amp; position sizing</li><li>Ongoing review sessions</li></ul><a class="btn btn--ghost" href="courses.html#mentorship">See mentorship</a></div>
       <div class="card price-card featured reveal"><span class="tag">Teams &amp; institutes</span><h3>Data Science for Finance with Python</h3><p>From spreadsheets to systematic analysis: data, modelling and honest backtesting.</p><ul class="ticks"><li>pandas, NumPy &amp; SciPy</li><li>Regression, signals &amp; out-of-sample tests</li><li>Friction-adjusted backtesting</li></ul><a class="btn btn--light" href="contact.html">Enquire</a></div>
       <div class="card price-card reveal"><span class="tag">Professionals &amp; institutions</span><h3>Data Warehouse Engineering</h3><p>Professional training in designing, building and managing data warehouses, delivered with our licensed data warehouse partner in Pakistan, which also audits and certifies data warehouses.</p><ul class="ticks"><li>Warehouse architecture &amp; dimensional modelling</li><li>ETL / ELT pipelines &amp; data quality</li><li>Governance, audit &amp; certification readiness</li></ul><a class="btn btn--ghost" href="contact.html">Enquire</a></div>
       <div class="card price-card reveal"><span class="tag">Organisations</span><h3>Executive Strategy Briefings</h3><p>Focused sessions on macro outlook, geopolitical risk and data strategy for leadership teams.</p><ul class="ticks"><li>Tailored to your sector</li><li>Scenario frameworks</li><li>Written briefing pack</li></ul><a class="btn btn--ghost" href="contact.html">Enquire</a></div>
@@ -696,6 +707,283 @@ products = head("Products — MZE Digital", "KSE Sentinel, training programmes a
 </section>
 """ + cta("See KSE Sentinel in action.", "Book a walkthrough of the platform with our team.") + footer()
 write("products.html", products)
+
+# ============================================================== COURSES (courses.html)
+from urllib.parse import quote as _q
+WA_PK = "923130721042"
+def wa(text):
+    return f"https://wa.me/{WA_PK}?text={_q(text)}"
+WA_REGISTER = wa("Assalam o Alaikum, I would like to register for the Professional Course in Financial Markets Trading and Analysis. Please share the next batch date, fees and instalment options.")
+WA_CALL = wa("Assalam o Alaikum, I would like to book a one-to-one call with Ertiza Abbas about the trading course / mentorship.")
+WA_MENTOR = wa("Assalam o Alaikum, I am an experienced trader and would like to discuss one-to-one mentorship with Ertiza Abbas.")
+WA_PLACEMENT = wa("Assalam o Alaikum, I have some market experience and would like to take the placement test to join at Level 2.")
+
+def wa_btn(url, label, cls="btn btn--primary"):
+    return f'<a class="{cls}" href="{url}" target="_blank" rel="noopener">{label} {ARROW}</a>'
+
+COURSE_MARKETS = [
+  ("chart", "Pakistan Stock Exchange", "KSE-100, KMI-30, sectors, company analysis, valuation, and building your own PSX portfolio."),
+  ("globe", "Forex", "From the gold standard and Bretton Woods to today's currency markets, the rupee and the major pairs."),
+  ("spark", "Gold & commodities", "Gold against the US dollar, oil and its effect on Pakistan, and PMEX futures."),
+  ("bars", "Global indices", "Dow Jones (US30), Nasdaq-100 (US100), DAX (GER40), and how they move together."),
+  ("bank", "Bonds, T-bills & sukuk", "Pakistan's T-bills, PIBs and sukuk: how to price them and how individuals can buy them."),
+  ("shield", "Crypto, through a risk lens", "Why Bitcoin is among the most volatile assets, and how volatility changes position size."),
+]
+COURSE_SKILLS = [
+  ("Technical analysis", "trends, support and resistance, candlesticks, EMA, RSI, MACD, ATR, Fibonacci and chart patterns"),
+  ("Fundamental analysis", "financial statements, ratios, DCF and dividend valuation, and PSX sector analysis"),
+  ("Macro & intermarket", "central banks and SBP policy, the economic calendar, oil, the rupee and positioning data"),
+  ("Risk management", "leverage, lot-size and share-quantity formulas, ATR stops, loss limits and portfolio size controls"),
+  ("Trading psychology", "greed, fear, bias, discipline and keeping a trading journal"),
+  ("Platforms", "MetaTrader 5 (and MT4), PSX broker apps, PMEX, InvestPak and TradingView"),
+  ("Strategy building", "rules-based strategies, back-testing in the MT5 Strategy Tester, and an introduction to automation with Python"),
+]
+COURSE_LEVELS = [
+  {"n": "Level 1", "name": "Foundation", "months": "Months 1–2", "for": "Complete beginners",
+   "you": "Understand how PSX, forex and Pakistan's bond market work; use MT5; place every order type; calculate leverage and risk.",
+   "hl": ["History of money and FX", "PSX, CDC and NCCPL", "T-bills, PIBs and sukuk", "MT4 and MT5", "Leverage and psychology"],
+   "cert": "Level 1 Certificate in Financial Markets Foundations"},
+  {"n": "Level 2", "name": "Analyst", "months": "Months 3–4", "for": "Learners with the basics",
+   "you": "Read charts with indicators and price action; read and value a PSX company; link the economic calendar to markets; size every trade from its volatility.",
+   "hl": ["EMA, RSI, ATR and Fibonacci", "Chart patterns", "Ratios and DCF", "PSX sector drivers", "Lot-size formulas"],
+   "cert": "Level 2 Certificate in Technical and Fundamental Analysis"},
+  {"n": "Level 3", "name": "Strategist", "months": "Months 5–6", "for": "Ready to build and test a strategy",
+   "you": "Design a rules-based strategy; back-test it; trade it on a demo account for 6 weeks under supervision; build a PSX and fixed-income portfolio with hard risk limits.",
+   "hl": ["Strategy design", "MT5 Strategy Tester", "Behavioural finance", "Portfolio size controls", "Capstone before a panel"],
+   "cert": "Level 3 Certificate in Trading Strategy and Investment Analysis"},
+]
+COURSE_FAQ = [
+  ("Do I need any experience?", "No. Level 1 starts from zero. If you already have market experience, you can take a short placement test and join at Level 2."),
+  ("I already trade. Is this for me?", "Yes. Experienced traders usually join at Level 2 or 3 after the placement test, or choose one-to-one mentorship to review their strategy, risk control and journal with Ertiza."),
+  ("Do you give trading signals or tips?", "No. We teach you to analyse markets and make your own decisions with a written, tested method. That is the difference between a trader and a follower of tips."),
+  ("Do I have to trade with real money?", "No. All practice uses demo accounts with real prices and virtual money. You are never asked to deposit funds."),
+  ("Will this course make me rich?", "No honest course can promise that. This course teaches how markets work, how to analyse them and how to control risk: the skills that give you a fair chance and protect you from the mistakes that wipe out most beginners."),
+  ("Is forex trading legal in Pakistan?", "The State Bank of Pakistan has said that trading through offshore forex, margin and CFD platforms is prohibited for residents. The course teaches forex for understanding and demo practice, and shows you the regulated routes in Pakistan: PSX through SECP-licensed brokers, PMEX for futures including currencies and gold, and government securities through InvestPak, brokers and banks."),
+  ("Is it Shariah-friendly?", "The course covers the KMI-30 Shariah index, Shariah screening of PSX companies and GoP Ijara Sukuk, so you can build a Shariah-compliant approach to investing."),
+  ("What language is it taught in?", "English, with explanation in Urdu wherever it helps."),
+  ("Can I take only one level?", "Yes. Each level has its own certificate. Level 2 needs the Level 1 certificate or the placement test; Level 3 needs Level 2."),
+  ("What do I need for the online sessions?", "A laptop or desktop that can run MetaTrader 5, a stable internet connection, a webcam and a microphone."),
+  ("What happens if I miss a session?", "Online sessions are recorded for revision. You need at least 75% attendance across classroom and online sessions to receive a certificate."),
+  ("When is the next batch, and what are the fees?", "Message us on WhatsApp and we will send the next batch date, timings, fees per level and for the full course, and instalment options."),
+]
+
+paths = f"""
+<section class="section" id="paths">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">Choose your path</span><h2>Wherever you are now, there is a place to start.</h2>
+      <p class="lead">Beginners start at Level 1. Experienced traders can test into Level 2. Advanced traders can work one-to-one with Ertiza.</p></div>
+    <div class="grid grid-3 paths">
+      <div class="card path reveal"><span class="tag">Beginner</span><h3>New to markets</h3>
+        <p>You have never traded, or you have only followed tips. Start from zero and build a solid foundation the right way.</p>
+        <ul class="ticks"><li>Start at Level 1: Foundation</li><li>Learn on demo accounts, never your savings</li><li>Certificate after every level</li></ul>
+        {wa_btn(WA_REGISTER, "Start at Level 1", "btn btn--ghost")}</div>
+      <div class="card path featured reveal"><span class="tag">Experienced</span><h3>You already trade</h3>
+        <p>You know the basics but your results are inconsistent. Fix the method, the analysis and the risk control.</p>
+        <ul class="ticks"><li>Placement test to join at Level 2</li><li>Indicators, valuation and position sizing</li><li>Build your own tested strategy in Level 3</li></ul>
+        {wa_btn(WA_PLACEMENT, "Take the placement test", "btn btn--light")}</div>
+      <div class="card path reveal"><span class="tag">Advanced</span><h3>Serious and self-directed</h3>
+        <p>You have a strategy and capital at stake. Get an expert, data-driven review of how you trade and how you manage risk.</p>
+        <ul class="ticks"><li>One-to-one mentorship with Ertiza</li><li>Strategy audit and back-test review</li><li>Risk, journal and psychology coaching</li></ul>
+        {wa_btn(WA_MENTOR, "Discuss mentorship", "btn btn--ghost")}</div>
+    </div>
+  </div>
+</section>"""
+
+lvl_cards = "".join(f"""
+      <div class="level reveal">
+        <div class="level-top"><span class="level-n">{l['n']}</span><span class="level-m">{l['months']}</span></div>
+        <h3>{l['name']}</h3><span class="level-for">For: {l['for']}</span>
+        <p>{l['you']}</p>
+        <div class="chips">{''.join(f'<span>{h}</span>' for h in l['hl'])}</div>
+        <div class="level-cert">{icon('shield')}<span>{l['cert']}</span></div>
+      </div>""" for l in COURSE_LEVELS)
+
+faq_html = "".join(f'<details class="faq reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in COURSE_FAQ)
+
+course_jsonld = {
+  "@context": "https://schema.org", "@type": "Course",
+  "name": "Professional Course in Financial Markets Trading and Analysis",
+  "description": "A 6-month, three-level course in PSX, forex, gold, global indices, bonds and T-bills: analysis, risk control and rules-based strategy. Karachi classroom plus live online practicals.",
+  "provider": {"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL},
+  "inLanguage": ["en", "ur"],
+  "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "location": "Karachi, Pakistan",
+                        "instructor": {"@type": "Person", "name": "Ertiza Abbas"}},
+}
+
+courses = head("Trading and Investment Course in Pakistan | MZE Digital",
+               "6-month PSX and forex trading course in Karachi and online. 3 certified levels, taught by Ertiza Abbas. Analysis, risk control and strategy, plus 1:1 mentorship.",
+               "courses.html", f'<script type="application/ld+json">{json.dumps(course_jsonld, ensure_ascii=False)}</script>\n') + f"""
+<section class="hero course-hero">
+  <div class="stripes"></div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">MZE Digital Training · Karachi &amp; online</span>
+      <h1>Trade and invest like a professional. <em>Built for Pakistan.</em></h1>
+      <p class="lead">A 6-month programme that takes you from your first trade to a tested, rules-based strategy across PSX, forex, gold, global indices, bonds and T-bills. Taught by Ertiza Abbas, with 20 years in markets, strategy and analytics.</p>
+      <div class="btn-row">{wa_btn(WA_REGISTER, "Register for the next batch")}{wa_btn(WA_CALL, "Book a one-to-one call", "btn btn--ghost")}</div>
+      <p class="hero-note">No tips. No signals. No get-rich-quick promises. A method you can test, and the risk control to protect your capital.</p>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="pillars-panel course-facts">
+        <div class="spec-head"><span class="spec-dot"></span><span>COURSE AT A GLANCE</span></div>
+        <div class="spec-body">
+          <div class="spec-row"><small>Duration</small><b>6 months · 3 levels</b></div>
+          <div class="spec-row"><small>Contact hours</small><b>288 hours</b></div>
+          <div class="spec-row"><small>Format</small><b>Karachi classroom + live online</b></div>
+          <div class="spec-row"><small>Schedule</small><b>4 sessions a week · 3 hours each</b></div>
+          <div class="spec-row"><small>Markets</small><b>PSX + international</b></div>
+          <div class="spec-row"><small>Certificates</small><b>One per level + full course</b></div>
+          <div class="spec-row"><small>Practice</small><b>Demo accounts, no real money</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{paths}
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Why this course</span><h2>Most people lose money in markets for the same three reasons. This course fixes all three.</h2>
+      <p class="lead">Too many new investors in Pakistan open an account, follow a tip from a WhatsApp group or an offshore app, and lose money they cannot afford to lose. Usually the problem is not the market. It is that nobody taught them how markets actually work.</p></div>
+    <div class="grid grid-3">
+      <div class="card reveal"><span class="card-num">01</span><div class="icon-box">{icon("compass")}</div><h3>No method</h3><p>Trading on tips, headlines and hunches. You will learn a written, tested strategy where every entry, stop and exit is decided before you click.</p></div>
+      <div class="card reveal"><span class="card-num">02</span><div class="icon-box">{icon("shield")}</div><h3>No risk control</h3><p>Too much leverage, no stop-loss, and one bad week wipes out a year. You will learn to size every position from its risk, so no single trade can hurt you.</p></div>
+      <div class="card reveal"><span class="card-num">03</span><div class="icon-box">{icon("pin")}</div><h3>No local context</h3><p>Foreign courses ignore PSX, the rupee, SBP policy and Pakistan's rules. This course is built around them, with the international markets alongside.</p></div>
+    </div>
+    <p class="quote reveal" style="margin-top:48px">This is not a get-rich-quick course. It is <b>professional training</b> in how markets work, how to analyse them, and how to protect your capital while you learn.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">What you will learn</span><h2>One course. Pakistan's market and the world's markets.</h2>
+      <p class="lead">You learn each market the way professionals use it: how it works, what moves it, how to analyse it and how to control the risk.</p></div>
+    <div class="grid grid-3">
+      {''.join(f'<div class="card reveal"><div class="icon-box">{icon(ic)}</div><h3>{t}</h3><p>{d}</p></div>' for ic, t, d in COURSE_MARKETS)}
+    </div>
+    <div class="skills reveal">
+      <h3>Skills you will build</h3>
+      <ul class="ticks skills-list">{''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in COURSE_SKILLS)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="levels">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Three levels, three certificates</span><h2>Start from zero. Finish as a disciplined strategist.</h2>
+      <p class="lead">The course runs as three 2-month levels. Each level ends with its own certificate, so you can stop after any level with a qualification, or complete all three.</p></div>
+    <div class="grid grid-3 levels">{lvl_cards}
+    </div>
+    <div class="completion reveal">{icon("target")}<p>Complete all three levels to receive the <b>Professional Course Certificate in Financial Markets Trading and Analysis</b>, with a transcript of every level.</p></div>
+  </div>
+</section>
+
+<section class="section" id="mentorship">
+  <div class="container feature">
+    <div class="reveal">
+      <span class="eyebrow">One-to-one mentorship</span>
+      <h2>For traders who want a second pair of expert eyes.</h2>
+      <p class="lead">Already trading or investing? Work directly with Ertiza, online or in Karachi, on the things that decide your results: your method, your risk and your discipline.</p>
+      <div class="btn-row" style="margin-top:28px">{wa_btn(WA_MENTOR, "Discuss mentorship")}{wa_btn(WA_CALL, "Book a first call", "btn btn--ghost")}</div>
+    </div>
+    <div class="reveal">
+      <div class="grid grid-2">
+        <div class="card"><div class="icon-box">{icon("flask")}</div><h4>Strategy audit</h4><p>Your rules written down, back-tested in MT5 or Python, and stress-tested with real trading costs.</p></div>
+        <div class="card"><div class="icon-box">{icon("scale")}</div><h4>Risk &amp; position sizing</h4><p>Leverage, stops and loss limits reviewed, so no single trade or bad week can do serious damage.</p></div>
+        <div class="card"><div class="icon-box">{icon("book")}</div><h4>Journal &amp; psychology</h4><p>Regular reviews of your trading journal to find the habits costing you money.</p></div>
+        <div class="card"><div class="icon-box">{icon("chart")}</div><h4>PSX portfolio review</h4><p>Your holdings, sectors and fixed-income mix reviewed against clear risk limits.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">How it is taught</span><h2>Learn in the classroom. Practise live on the platforms.</h2>
+      <p class="lead">Every week combines face-to-face teaching in Karachi with live online practicals, so you learn the theory and apply it to real market data in the same week.</p></div>
+    <div class="grid grid-2">
+      <div class="card reveal"><span class="tag" style="align-self:flex-start">2 sessions a week</span><h3 style="margin-top:14px">In the classroom</h3><ul class="ticks"><li>Lectures and worked calculations</li><li>PSX company and sector case studies</li><li>Group discussion and Q&amp;A</li><li>Written tests and the final capstone presentation</li></ul></div>
+      <div class="card reveal"><span class="tag" style="align-self:flex-start">2 sessions a week</span><h3 style="margin-top:14px">Live online</h3><ul class="ticks"><li>MT5 and PSX broker-app labs</li><li>Chart analysis on live markets</li><li>Supervised demo trading and journal reviews</li><li>Practical assessments by screen share</li></ul></div>
+    </div>
+    <div class="feature-list reveal">
+      <div>{icon("calendar")}<span>4 sessions a week, 3 hours each</span></div>
+      <div>{icon("book")}<span>Course manual, workbook and assessment pack for every level</span></div>
+      <div>{icon("eye")}<span>Online sessions recorded for revision</span></div>
+      <div>{icon("shield")}<span>All practice on demo accounts: you never risk real money to learn</span></div>
+      <div>{icon("users")}<span>Personal feedback on your workbook, journal and strategy</span></div>
+      <div>{icon("pin")}<span>Classroom: MZE Digital, Suite #408, Silver Trade Tower, Block 13-A, Gulshan-e-Iqbal, Karachi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container leader">
+    <div class="avatar reveal"><img src="assets/img/team/ertiza-abbas.jpg" alt="Ertiza Abbas, lead instructor"></div>
+    <div class="reveal">
+      <span class="eyebrow">Meet your instructor</span>
+      <h2>Ertiza Abbas</h2>
+      <p class="lead">Principal Trading, Investment and Capital Markets Analyst · Founder, MZE Digital</p>
+      <p>Ertiza is a quantitative data and macro strategy analyst with 20 years of experience across business development, economic strategy and market analytics. Working between Singapore, Seoul and Karachi, he brings an international view of markets to a course built specifically for Pakistani learners.</p>
+      <p>He has mentored more than 80 traders and investors worldwide. His work combines three things most courses keep apart: the discipline of a certified trader, the rigour of a data scientist, and the big-picture view of a published macro strategist. He builds systematic trading engines and back-testing tools in Python, and created <a class="link-arrow" href="{KSE_URL}" target="_blank" rel="noopener">KSE Sentinel</a>, MZE Digital's analytics platform for the Pakistan Stock Exchange.</p>
+      <div class="cred-list">
+        <div><b>NUS Business School</b>Executive credentials</div>
+        <div><b>Corporate Finance Institute (USA)</b>Professional certification</div>
+        <div><b>Certified Trader</b>Singapore banks association</div>
+        <div><b>80+ students</b>Mentored worldwide</div>
+        <div><b>Author</b><i>The Global Economy</i> · <i>The Empire</i></div>
+        <div><b>Research</b>SSRN papers · Search 4 Research (2,000+ subscribers)</div>
+      </div>
+      <blockquote class="pull">“Markets reward discipline, not excitement. My job is to give you a method, the tools to test it, and the risk control to survive long enough to get good.”</blockquote>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="{LINKS['LinkedIn']}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--ghost" href="{LINKS['GitHub']}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="{LINKS['ORCID']}" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Who it is for</span><h2>Built for anyone serious about markets in Pakistan.</h2></div>
+    <div class="grid grid-4">
+      <div class="card reveal"><div class="icon-box">{icon("book")}</div><h3>Graduates &amp; students</h3><p>Business, finance, economics, IT or engineering graduates who want a practical edge for a markets career.</p></div>
+      <div class="card reveal"><div class="icon-box">{icon("bank")}</div><h3>Finance professionals</h3><p>Bank, brokerage and finance staff who want hands-on trading and analysis skills.</p></div>
+      <div class="card reveal"><div class="icon-box">{icon("briefcase")}</div><h3>Investors</h3><p>People investing their savings in PSX, funds or T-bills who want a structured, evidence-based approach.</p></div>
+      <div class="card reveal"><div class="icon-box">{icon("chart")}</div><h3>Aspiring &amp; active traders</h3><p>Anyone trading or drawn to forex, gold or indices who wants the method and the risk control first.</p></div>
+    </div>
+    <div class="feature reveal" style="margin-top:64px;align-items:start">
+      <div><h3>What you leave with</h3>
+        <ul class="ticks"><li>Up to four certificates: one for each level, plus the full Professional Course Certificate</li><li>Your own written, back-tested trading strategy</li><li>A 6-week supervised demo trading record with a full journal</li><li>A researched PSX and fixed-income portfolio with clear risk limits</li><li>Confidence on MT5, PSX broker apps, PMEX and InvestPak</li><li>The ability to tell a licensed platform from a scam</li></ul></div>
+      <div><h3>Where it can lead</h3><p>A strong foundation for roles such as junior market or equity analyst, investment research assistant, dealing-desk or trading support, and brokerage operations, and for further study in finance. Or simply for managing your own savings with confidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="section-head center reveal"><span class="eyebrow">FAQ</span><h2>Questions people ask before joining</h2></div>
+    {faq_html}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="stripes"></div>
+      <div><h2>Your next six months can change how you invest for the rest of your life.</h2>
+        <p>Seats in each batch are limited so that every learner gets personal feedback. Register now, or book a one-to-one call with Ertiza to find the right starting level.</p></div>
+      <div class="btn-row" style="flex-direction:column;align-items:stretch">{wa_btn(WA_REGISTER, "Register on WhatsApp", "btn btn--light")}{wa_btn(WA_CALL, "Book a one-to-one call", "btn btn--outline-light")}</div>
+    </div>
+    <div class="contact-strip reveal">
+      <span><b>WhatsApp</b> <a href="https://wa.me/923130721042" target="_blank" rel="noopener">+92 313 0721042</a> (Pakistan) · <a href="https://wa.me/6598176016" target="_blank" rel="noopener">+65 9817 6016</a> (Singapore)</span>
+      <span><b>Email</b> <a href="mailto:{EMAIL}">{EMAIL}</a></span>
+    </div>
+    <p class="disclaimer">This course is for education only. It does not provide investment advice or recommendations to buy or sell any security, currency or commodity, and it does not promise profits. Trading and investing involve risk, including the loss of capital; leveraged products can lose money more quickly than unleveraged ones. All practical work uses demo accounts. Past and back-tested results do not predict future results. Learners who choose to trade should use only brokers and exchanges licensed or authorised in Pakistan.</p>
+  </div>
+</section>
+""" + footer()
+write("courses.html", courses)
 
 # ============================================================== INSIGHTS (blog.html)
 sub_btn = ext(SUBSTACK_URL, "Read Search 4 Research", "btn btn--primary")
