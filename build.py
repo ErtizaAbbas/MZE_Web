@@ -736,6 +736,56 @@ WA_CALL = wa("Assalam o Alaikum, I would like to book a one-to-one call with Ert
 WA_MENTOR = wa("Assalam o Alaikum, I am an experienced trader and would like to discuss one-to-one mentorship with Ertiza Abbas.")
 WA_PLACEMENT = wa("Assalam o Alaikum, I have some market experience and would like to take the placement test to join at Level 2.")
 
+
+# ---- Placement test (scored in the browser, nothing is stored) ----
+QUIZ = [
+  {"t":"Basics","q":"Going <b>long</b> on a share or currency pair means:",
+   "o":["Holding it for a long time, whatever the price does","Buying it because you expect the price to rise","Selling it because you expect the price to fall","Placing an order that never expires"],
+   "a":1,"e":"Long = buy now, sell later at a higher price. Time held has nothing to do with it."},
+  {"t":"Basics","q":"Going <b>short</b> means:",
+   "o":["Holding a trade for less than a day","Buying a small position","Selling first, expecting the price to fall, then buying back lower","Closing a trade early to take profit"],
+   "a":2,"e":"A short seller profits when price falls: sell at 100, buy back at 90, keep the difference (minus costs)."},
+  {"t":"Basics","q":"What is <b>PSX</b>?",
+   "o":["The State Bank's bond auction system","Pakistan Stock Exchange, the country's national stock exchange","A forex broker based in Karachi","The Pakistan Mercantile Exchange for gold and oil"],
+   "a":1,"e":"PSX is the Pakistan Stock Exchange; its benchmark index is the KSE-100. Gold and oil futures trade on PMEX, a separate exchange."},
+  {"t":"Basics","q":"Who regulates the stock market and brokers in Pakistan?",
+   "o":["State Bank of Pakistan (SBP)","Federal Board of Revenue (FBR)","Securities and Exchange Commission of Pakistan (SECP)","Ministry of Finance"],
+   "a":2,"e":"SECP regulates PSX, brokers and listed companies. SBP regulates banks and the currency; FBR handles tax."},
+  {"t":"Leverage","q":"Leverage of <b>1:100</b> means:",
+   "o":["You can lose at most 1% of your account","You can control a position 100 times larger than the margin you put up","Your profit is guaranteed to be 100 times larger","The broker lends you money interest-free for 100 days"],
+   "a":1,"e":"With 1:100, $10 of margin controls a $1,000 position. Gains <i>and</i> losses are calculated on the full $1,000."},
+  {"t":"Leverage","q":"In forex, one <b>standard lot</b> is:",
+   "o":["1,000 units of the base currency","10,000 units of the base currency","100,000 units of the base currency","1,000,000 units of the base currency"],
+   "a":2,"e":"Standard lot = 100,000 units (1.00). Mini lot = 10,000 (0.10). Micro lot = 1,000 (0.01)."},
+  {"t":"Leverage","q":"On EUR/USD, one <b>pip</b> is a price move of:",
+   "o":["0.01","0.0001","1.00","0.1"],
+   "a":1,"e":"For most pairs a pip is the 4th decimal place (0.0001). For JPY pairs it is 0.01."},
+  {"t":"Leverage","q":"A <b>margin call</b> happens when:",
+   "o":["Your broker calls to offer more leverage","Your account equity falls too low to support your open positions","You reach your daily profit target","The market closes for the weekend"],
+   "a":1,"e":"When losses shrink your equity below the required margin level, the broker asks for more funds or starts closing your positions (stop-out)."},
+  {"t":"Risk","q":"The main purpose of a <b>stop-loss</b> is to:",
+   "o":["Guarantee a profit on every trade","Limit the loss on a trade to an amount you decided in advance","Stop you from trading too often","Lower the broker's commission"],
+   "a":1,"e":"A stop-loss caps the damage of a wrong trade. Note: in fast markets, price can gap past it (slippage)."},
+  {"t":"Risk","q":"Which leverage is <b>best</b>: 1:100, 1:500 or 1:1000?",
+   "o":["1:1000, because it gives the biggest profits","1:500, a good middle ground","1:100, always, for every trader","Leverage matters less than position size: use low leverage and size each trade by how much you can afford to lose"],
+   "a":3,"e":"There is no 'best' number. Your risk is set by position size and stop distance, not the leverage setting. High leverage just makes it easy to open positions far too big for your account. Many regulators cap retail forex leverage at around 1:30 on major pairs for this reason."},
+  {"t":"Risk","q":"You have a <b>$500</b> account and risk 1% per trade ($5). Your stop-loss on EUR/USD is 50 pips. What lot size fits?",
+   "o":["1.00 lot","0.50 lot","0.10 lot","0.01 lot"],
+   "a":3,"e":"0.01 lot ≈ $0.10 per pip, so 50 pips ≈ $5 = 1%. At 0.10 lot ($1/pip) a 50-pip stop loses $50 (10% of the account); at 1.00 lot it loses $500, the whole account."},
+  {"t":"Risk","q":"Same trade: $500 account, 0.01 lot EUR/USD, 50-pip stop. You change leverage from <b>1:30 to 1:100</b>. What changes?",
+   "o":["Your loss at the stop becomes more than three times bigger","Only the margin the broker holds changes; the loss at the stop is still about $5","Your profit target triples automatically","Nothing can change: leverage is fixed by the exchange"],
+   "a":1,"e":"0.01 lot ≈ $1,000+ of EUR/USD. At 1:30 the broker holds about $36 margin; at 1:100 about $11. The loss at the stop depends on lot size × pips, so it stays ≈ $5 either way. Higher leverage only frees margin, which tempts people to open bigger positions."},
+  {"t":"Advanced","q":"Your trades risk $100 to make $200 (1:2 reward-to-risk). Ignoring costs, what win rate do you need just to <b>break even</b>?",
+   "o":["50%","About 33%","About 67%","25%"],
+   "a":1,"e":"Break-even win rate = 1 ÷ (1 + reward/risk) = 1 ÷ 3 ≈ 33%. Win 1 of 3: +200 − 100 − 100 = 0."},
+  {"t":"Advanced","q":"Your account falls <b>50%</b>. What gain do you need to get back to where you started?",
+   "o":["50%","75%","100%","150%"],
+   "a":2,"e":"$1,000 → $500 needs +$500, which is +100% of $500. This is why protecting capital comes before chasing returns."},
+  {"t":"Advanced","q":"A strategy wins 40% of trades. Average win $300, average loss $100. What is its <b>expectancy</b> per trade?",
+   "o":["−$20 (losing strategy)","$0 (break even)","+$60","+$120"],
+   "a":2,"e":"Expectancy = 0.40 × 300 − 0.60 × 100 = 120 − 60 = +$60 per trade. A low win rate can still be profitable if winners are much bigger than losers."},
+]
+
 def wa_btn(url, label, cls="btn btn--primary"):
     return f'<a class="{cls}" href="{url}" target="_blank" rel="noopener">{label} {ARROW}</a>'
 
@@ -772,7 +822,7 @@ COURSE_LEVELS = [
 ]
 COURSE_FAQ = [
   ("Is this course recognised?", f"Yes. The Sindh Board of Technical Education (SBTE) has approved the Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate) on an endorsement basis, through Notification No. {SBTE_NOTIF} dated {SBTE_DATE}. One-to-one mentorship for advanced traders is offered separately by MZE Digital."),
-  ("Do I need any experience?", "No. Level 1 starts from zero. If you already have market experience, you can take a short placement test and join at Level 2."),
+  ("Do I need any experience?", "No. Level 1 starts from zero. If you already have market experience, you can take the free <a href=\"#placement\">placement test</a> on this page and join at Level 2."),
   ("I already trade. Is this for me?", "Yes. Experienced traders usually join at Level 2 or 3 after the placement test, or choose one-to-one mentorship to review their strategy, risk control and journal with Ertiza."),
   ("Do you give trading signals or tips?", "No. We teach you to analyse markets and make your own decisions with a written, tested method. That is the difference between a trader and a follower of tips."),
   ("Do I have to trade with real money?", "No. All practice uses demo accounts with real prices and virtual money. You are never asked to deposit funds."),
@@ -798,7 +848,8 @@ recognition = f"""
         <span class="eyebrow">Government-recognised course</span>
         <h3>Approved by the Sindh Board of Technical Education</h3>
         <p class="recognition-partners"><b>Offered by MZE Digital (Pvt) Ltd in partnership with Fatima Training and Consultancy Solutions</b>, with Ertiza Abbas as principal instructor.</p>
-        <p>The Chairman, SBTE, has approved the <b>Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)</b>, a 6-month certificate course designed by Fatima Training and Consultancy Solutions, on an endorsement basis, in coordination with SBTE's Centre for Curriculum Research &amp; Development and its curriculum validation committees.</p>
+        <p>The Chairman, SBTE, has approved the <b>Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)</b>, a 6-month certificate course, on an endorsement basis, in coordination with SBTE's Centre for Curriculum Research &amp; Development and its curriculum validation committees.</p>
+        <p><b>Designed by Ertiza Abbas, founder of MZE Digital</b>, to international standards, drawing on professional market practice in Singapore, one of Asia's leading financial centres, and adapted for learners in Pakistan.</p>
         <div class="chips"><span>Notification No. {SBTE_NOTIF}</span><span>Dated {SBTE_DATE}</span><span>Principal instructor: Ertiza Abbas</span></div>
         <p class="recognition-note">Enrol directly with MZE Digital or through Fatima Training and Consultancy Solutions: the same course, the same syllabus and the same instructor.</p>
       </div>
@@ -819,7 +870,7 @@ paths = f"""
       <div class="card path featured reveal"><span class="tag">Experienced</span><h3>You already trade</h3>
         <p>You know the basics but your results are inconsistent. Fix the method, the analysis and the risk control.</p>
         <ul class="ticks"><li>Placement test to join at Level 2</li><li>Indicators, valuation and position sizing</li><li>Build your own tested strategy in Level 3</li></ul>
-        {wa_btn(WA_PLACEMENT, "Take the placement test", "btn btn--light")}</div>
+        <a class="btn btn--light" href="#placement">Take the placement test {ARROW}</a></div>
       <div class="card path reveal"><span class="tag">Advanced</span><h3>Serious and self-directed</h3>
         <p>You have a strategy and capital at stake. Get an expert, data-driven review of how you trade and how you manage risk.</p>
         <ul class="ticks"><li>One-to-one mentorship with Ertiza</li><li>Strategy audit and back-test review</li><li>Risk, journal and psychology coaching</li></ul>
@@ -843,11 +894,18 @@ course_jsonld = {
   "@context": "https://schema.org", "@type": "Course",
   "name": "Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)",
   "description": "A 6-month, three-level course in PSX, forex, gold, global indices, bonds and T-bills: analysis, risk control and rules-based strategy. Karachi classroom plus live online practicals.",
+  "creator": {"@type": "Person", "name": "Ertiza Abbas", "jobTitle": "Founder & CEO, MZE Digital"},
   "provider": [{"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL}, {"@type": "Organization", "name": "Fatima Training and Consultancy Solutions"}],
   "inLanguage": ["en", "ur"],
   "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "location": "Karachi, Pakistan",
                         "instructor": {"@type": "Person", "name": "Ertiza Abbas"}},
 }
+
+quiz_html = "".join(
+  f'<fieldset class="q-card" data-answer="{q["a"]}"><legend><span class="q-num">{i+1:02d}</span><span class="q-tag">{q["t"]}</span>{q["q"]}</legend>'
+  + "".join(f'<label class="q-opt"><input type="radio" name="q{i}" value="{j}"><span>{o}</span></label>' for j, o in enumerate(q["o"]))
+  + f'<p class="q-explain" hidden>{q["e"]}</p></fieldset>'
+  for i, q in enumerate(QUIZ))
 
 courses = head("Trading and Investment Course in Pakistan | MZE Digital",
                "6-month PSX and forex trading course in Karachi and online. 3 certified levels, taught by Ertiza Abbas. Analysis, risk control and strategy, plus 1:1 mentorship.",
@@ -965,7 +1023,7 @@ courses = head("Trading and Investment Course in Pakistan | MZE Digital",
       <span class="eyebrow">Meet your instructor</span>
       <h2>Ertiza Abbas</h2>
       <p class="lead">Principal Trading, Investment and Capital Markets Analyst · Founder, MZE Digital</p>
-      <p>Ertiza is a quantitative data and macro strategy analyst with 20 years of experience across business development, economic strategy and market analytics. Working between Singapore, Seoul and Karachi, he brings an international view of markets to a course built specifically for Pakistani learners.</p>
+      <p>Ertiza is a quantitative data and macro strategy analyst with 20 years of experience across business development, economic strategy and market analytics. Working between Singapore, Seoul and Karachi, he designed this course himself to international standards, drawing particularly on Singapore's professional market practice, and adapted it for Pakistani learners.</p>
       <p>He has mentored more than 80 traders and investors worldwide. His work combines three things most courses keep apart: the discipline of a certified trader, the rigour of a data scientist, and the big-picture view of a published macro strategist. He builds systematic trading engines and back-testing tools in Python, and created <a class="link-arrow" href="{KSE_URL}" target="_blank" rel="noopener">KSE Sentinel</a>, MZE Digital's analytics platform for the Pakistan Stock Exchange.</p>
       <div class="cred-list">
         <div><b>NUS Business School</b>Executive credentials</div>
@@ -999,6 +1057,22 @@ courses = head("Trading and Investment Course in Pakistan | MZE Digital",
         <ul class="ticks"><li>Up to four certificates: one for each level, plus the full Professional Course Certificate</li><li>Your own written, back-tested trading strategy</li><li>A 6-week supervised demo trading record with a full journal</li><li>A researched PSX and fixed-income portfolio with clear risk limits</li><li>Confidence on MT5, PSX broker apps, PMEX and InvestPak</li><li>The ability to tell a licensed platform from a scam</li></ul></div>
       <div><h3>Where it can lead</h3><p>A strong foundation for roles such as junior market or equity analyst, investment research assistant, dealing-desk or trading support, and brokerage operations, and for further study in finance. Or simply for managing your own savings with confidence.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="section section--paper" id="placement">
+  <div class="container narrow">
+    <div class="section-head center reveal"><span class="eyebrow">Free placement test</span><h2>Which level is right for you?</h2>
+      <p class="lead">15 questions, about 5 minutes. Answer honestly; there's no penalty for guessing wrong. You'll get your score, a suggested level and an explanation for every answer. Nothing is saved or sent unless you choose to share your result.</p></div>
+    <form class="quiz" id="placement-quiz" data-wa="{WA_PK}" novalidate>
+      <div class="quiz-progress" aria-hidden="true"><span></span></div>
+      <p class="quiz-count muted"><b>0</b> of {len(QUIZ)} answered</p>
+      {quiz_html}
+      <div class="quiz-actions"><button type="submit" class="btn btn--primary" disabled>See my result {ARROW}</button>
+        <button type="button" class="btn btn--ghost quiz-reset" hidden>Retake the test</button></div>
+      <div class="quiz-result" hidden aria-live="polite"></div>
+      <p class="quiz-note muted">This test is a guide. Your final level is confirmed in a short call with the instructor. Examples are for learning only and are not investment advice.</p>
+    </form>
   </div>
 </section>
 

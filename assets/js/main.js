@@ -72,6 +72,75 @@
     });
   });
 
+  // placement test (courses page) — scored locally, nothing stored
+  var quiz = document.getElementById("placement-quiz");
+  if (quiz) {
+    var cards = quiz.querySelectorAll(".q-card");
+    var total = cards.length;
+    var submit = quiz.querySelector("button[type=submit]");
+    var reset = quiz.querySelector(".quiz-reset");
+    var bar = quiz.querySelector(".quiz-progress span");
+    var count = quiz.querySelector(".quiz-count b");
+    var result = quiz.querySelector(".quiz-result");
+    function answered() { return quiz.querySelectorAll("input[type=radio]:checked").length; }
+    function update() {
+      var n = answered();
+      count.textContent = n;
+      bar.style.width = (n / total * 100) + "%";
+      submit.disabled = n < total;
+    }
+    quiz.addEventListener("change", update);
+    quiz.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var score = 0;
+      cards.forEach(function (c) {
+        var right = c.getAttribute("data-answer");
+        var picked = c.querySelector("input:checked");
+        var ok = picked && picked.value === right;
+        if (ok) score++;
+        c.classList.add(ok ? "is-right" : "is-wrong");
+        c.querySelectorAll(".q-opt").forEach(function (l) {
+          var inp = l.querySelector("input");
+          inp.disabled = true;
+          if (inp.value === right) l.classList.add("opt-right");
+          else if (inp.checked) l.classList.add("opt-wrong");
+        });
+        c.querySelector(".q-explain").hidden = false;
+      });
+      var level, title, text;
+      if (score <= 7) { level = "Level 1"; title = "Start at Level 1: Foundations";
+        text = "You'll build the basics properly: how markets work, PSX, orders, leverage, lot sizes and risk. Most strong traders started exactly here."; }
+      else if (score <= 12) { level = "Level 2"; title = "You're ready for Level 2: Analysis & Strategy";
+        text = "You know the basics. Level 2 sharpens your technical and fundamental analysis and turns it into a tested, rules-based strategy."; }
+      else { level = "Level 3"; title = "Strong result: Level 3 or one-to-one mentorship";
+        text = "You understand risk and sizing well. Level 3 focuses on advanced strategy, portfolio and trading psychology. One-to-one mentorship is also a good fit."; }
+      var msg = "Assalam o Alaikum, I took the placement test on mzedigital.com. My score: " + score + "/" + total +
+                " (suggested: " + level + "). I'd like to know the next batch date and fees.";
+      var wa = "https://wa.me/" + quiz.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg);
+      result.innerHTML = '<div class="qr-score"><b>' + score + '</b><span>/ ' + total + '</span></div>' +
+        '<div class="qr-body"><small>Suggested: ' + level + '</small><h3>' + title + '</h3><p>' + text + '</p>' +
+        '<p class="muted">Scroll up to see the explanation for each question.</p>' +
+        '<a class="btn btn--primary" href="' + wa + '" target="_blank" rel="noopener">Send my result on WhatsApp</a></div>';
+      result.hidden = false;
+      submit.hidden = true;
+      reset.hidden = false;
+      result.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    reset.addEventListener("click", function () {
+      quiz.reset();
+      cards.forEach(function (c) {
+        c.classList.remove("is-right", "is-wrong");
+        c.querySelectorAll(".q-opt").forEach(function (l) { l.classList.remove("opt-right", "opt-wrong"); l.querySelector("input").disabled = false; });
+        c.querySelector(".q-explain").hidden = true;
+      });
+      result.hidden = true; result.innerHTML = "";
+      submit.hidden = false; reset.hidden = true;
+      update();
+      quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    update();
+  }
+
   // current year
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
