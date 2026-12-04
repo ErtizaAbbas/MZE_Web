@@ -438,7 +438,7 @@ home = head("MZE Digital — Strategy, Skills & Technology",
       <div class="banner-seal"><img src="assets/img/partners/sbte.png" alt="Sindh Board of Technical Education logo"></div>
       <div><span class="eyebrow">New course · Karachi &amp; online</span>
         <h2>Professional Course in Financial Markets Trading and Analysis</h2>
-        <p>Approved by the Sindh Board of Technical Education (SBTE) · MZE Digital in partnership with Fatima Training and Consultancy Solutions · 6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills.</p></div>
+        <p>An MZE Digital course, designed and taught by Ertiza Abbas · Approved by the Sindh Board of Technical Education (SBTE) · 6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills.</p></div>
       <span class="btn btn--light">View the course {ARROW}</span>
     </a>
   </div>
@@ -838,20 +838,20 @@ COURSE_FAQ = [
 
 sbte_logo_img = f'<img src="{SBTE_LOGO}" alt="Sindh Board of Technical Education logo">' if SBTE_LOGO else f'<span class="sbte-mark">{icon("shield")}</span>'
 sbte_badge = (f'<div class="sbte-badge">{sbte_logo_img}<div><b>Approved by the Sindh Board of Technical Education (SBTE)</b>'
-              f'<span>Endorsement basis · Notification No. {SBTE_NOTIF} · {SBTE_DATE}</span><span>MZE Digital in partnership with Fatima Training and Consultancy Solutions</span></div></div>')
+              f'<span>Endorsement basis · Notification No. {SBTE_NOTIF} · {SBTE_DATE}</span><span>An MZE Digital course, designed and taught by Ertiza Abbas</span></div></div>')
 recognition = f"""
 <section class="section--tight recognition-wrap">
   <div class="container">
     <div class="recognition reveal">
       <div class="recognition-logo"><div class="seal">{sbte_logo_img}</div><span class="seal-label">SBTE approved</span><span class="seal-sub">Notification {SBTE_NOTIF}</span></div>
       <div>
-        <span class="eyebrow">Government-recognised course</span>
+        <span class="eyebrow">An MZE Digital course · Government-recognised</span>
         <h3>Approved by the Sindh Board of Technical Education</h3>
-        <p class="recognition-partners"><b>Offered by MZE Digital (Pvt) Ltd in partnership with Fatima Training and Consultancy Solutions</b>, with Ertiza Abbas as principal instructor.</p>
+        <p class="recognition-partners"><b>MZE Digital (Pvt) Ltd</b> &nbsp;·&nbsp; Designed and taught by <b>Ertiza Abbas</b>, Founder &amp; CEO</p>
+        <p>Ertiza Abbas designed this course to international standards, drawing on professional market practice in <b>Singapore</b>, one of Asia's leading financial centres, and adapted it for learners in Pakistan.</p>
         <p>The Chairman, SBTE, has approved the <b>Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)</b>, a 6-month certificate course, on an endorsement basis, in coordination with SBTE's Centre for Curriculum Research &amp; Development and its curriculum validation committees.</p>
-        <p><b>Designed by Ertiza Abbas, founder of MZE Digital</b>, to international standards, drawing on professional market practice in Singapore, one of Asia's leading financial centres, and adapted for learners in Pakistan.</p>
         <div class="chips"><span>Notification No. {SBTE_NOTIF}</span><span>Dated {SBTE_DATE}</span><span>Principal instructor: Ertiza Abbas</span></div>
-        <p class="recognition-note">Enrol directly with MZE Digital or through Fatima Training and Consultancy Solutions: the same course, the same syllabus and the same instructor.</p>
+        <p class="recognition-note">Enrol directly with MZE Digital, or through our training partner Fatima Training and Consultancy Solutions. Same course, same syllabus, same instructor.</p>
       </div>
     </div>
   </div>
@@ -895,7 +895,7 @@ course_jsonld = {
   "name": "Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)",
   "description": "A 6-month, three-level course in PSX, forex, gold, global indices, bonds and T-bills: analysis, risk control and rules-based strategy. Karachi classroom plus live online practicals.",
   "creator": {"@type": "Person", "name": "Ertiza Abbas", "jobTitle": "Founder & CEO, MZE Digital"},
-  "provider": [{"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL}, {"@type": "Organization", "name": "Fatima Training and Consultancy Solutions"}],
+  "provider": {"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL},
   "inLanguage": ["en", "ur"],
   "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "location": "Karachi, Pakistan",
                         "instructor": {"@type": "Person", "name": "Ertiza Abbas"}},

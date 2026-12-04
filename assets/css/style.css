@@ -713,3 +713,6 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--graphit
 .q-opt.opt-wrong, .q-opt.opt-wrong:has(input:checked) { border-color: #B3412E; background: #FBEFEC; }
 .q-opt.opt-right span::after { content: "  ✓ Correct"; color: #2E7D4F; font-weight: 600; font-size: .82rem; }
 .q-opt.opt-wrong span::after { content: "  ✗ Your answer"; color: #B3412E; font-weight: 600; font-size: .82rem; }
+/* v1.8.1: partner note kept secondary */
+.recognition-note { font-weight: 400 !important; color: var(--muted) !important; font-size: .85rem !important; margin-top: 4px !important; }
+.recognition-partners b { font-weight: 700; }
