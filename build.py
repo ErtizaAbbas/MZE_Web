@@ -20,7 +20,10 @@ EMAIL = "mzedigital1@gmail.com"   # shown on Contact page + footer; contact form
 FORM_ENDPOINT = ""      # e.g. "https://formspree.io/f/xxxxxxx" — empty = front-end confirmation only
 NEWSLETTER_ENDPOINT = ""  # optional form endpoint for the newsletter box
 SUBSTACK_URL = ""       # e.g. "https://<your-publication>.substack.com" — Insights page + newsletter box link here
-KSE_URL = "https://www.kse-sentinel.com/"            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
+KSE_URL = "https://www.kse-sentinel.com/"
+SBTE_LOGO = ""          # put the official SBTE logo file in assets/img/partners/ and set e.g. "assets/img/partners/sbte.png"
+SBTE_NOTIF = "SBTE/CCRD/2026/060"
+SBTE_DATE = "27 November 2026"            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
 
 ADDRESS_LINES = ["Suite #408, 4th Floor, Silver Trade Tower", "Off JS Bank, Block 13-A",
                  "Gulshan-e-Iqbal, Karachi 75300", "Pakistan"]
@@ -420,7 +423,7 @@ home = head("MZE Digital — Strategy, Skills & Technology",
     <a class="course-banner reveal" href="courses.html">
       <div><span class="eyebrow">New course · Karachi &amp; online</span>
         <h2>Professional Course in Financial Markets Trading and Analysis</h2>
-        <p>6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills · for beginners, experienced and advanced traders.</p></div>
+        <p>Approved by the Sindh Board of Technical Education (SBTE) · MZE Digital in partnership with Fatima Training and Consultancy Solutions · 6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills.</p></div>
       <span class="btn btn--light">View the course {ARROW}</span>
     </a>
   </div>
@@ -753,6 +756,7 @@ COURSE_LEVELS = [
    "cert": "Level 3 Certificate in Trading Strategy and Investment Analysis"},
 ]
 COURSE_FAQ = [
+  ("Is this course recognised?", f"Yes. The Sindh Board of Technical Education (SBTE) has approved the Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate) on an endorsement basis, through Notification No. {SBTE_NOTIF} dated {SBTE_DATE}. One-to-one mentorship for advanced traders is offered separately by MZE Digital."),
   ("Do I need any experience?", "No. Level 1 starts from zero. If you already have market experience, you can take a short placement test and join at Level 2."),
   ("I already trade. Is this for me?", "Yes. Experienced traders usually join at Level 2 or 3 after the placement test, or choose one-to-one mentorship to review their strategy, risk control and journal with Ertiza."),
   ("Do you give trading signals or tips?", "No. We teach you to analyse markets and make your own decisions with a written, tested method. That is the difference between a trader and a follower of tips."),
@@ -766,6 +770,26 @@ COURSE_FAQ = [
   ("What happens if I miss a session?", "Online sessions are recorded for revision. You need at least 75% attendance across classroom and online sessions to receive a certificate."),
   ("When is the next batch, and what are the fees?", "Message us on WhatsApp and we will send the next batch date, timings, fees per level and for the full course, and instalment options."),
 ]
+
+sbte_logo_img = f'<img src="{SBTE_LOGO}" alt="Sindh Board of Technical Education logo">' if SBTE_LOGO else f'<span class="sbte-mark">{icon("shield")}</span>'
+sbte_badge = (f'<div class="sbte-badge">{sbte_logo_img}<div><b>Approved by the Sindh Board of Technical Education (SBTE)</b>'
+              f'<span>Endorsement basis · Notification No. {SBTE_NOTIF} · {SBTE_DATE}</span><span>MZE Digital in partnership with Fatima Training and Consultancy Solutions</span></div></div>')
+recognition = f"""
+<section class="section--tight recognition-wrap">
+  <div class="container">
+    <div class="recognition reveal">
+      <div class="recognition-logo">{sbte_logo_img}</div>
+      <div>
+        <span class="eyebrow">Government-recognised course</span>
+        <h3>Approved by the Sindh Board of Technical Education</h3>
+        <p class="recognition-partners"><b>Offered by MZE Digital (Pvt) Ltd in partnership with Fatima Training and Consultancy Solutions</b>, with Ertiza Abbas as principal instructor.</p>
+        <p>The Chairman, SBTE, has approved the <b>Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)</b>, a 6-month certificate course designed by Fatima Training and Consultancy Solutions, on an endorsement basis, in coordination with SBTE's Centre for Curriculum Research &amp; Development and its curriculum validation committees.</p>
+        <div class="chips"><span>Notification No. {SBTE_NOTIF}</span><span>Dated {SBTE_DATE}</span><span>Principal instructor: Ertiza Abbas</span></div>
+        <p class="recognition-note">Enrol directly with MZE Digital or through Fatima Training and Consultancy Solutions: the same course, the same syllabus and the same instructor.</p>
+      </div>
+    </div>
+  </div>
+</section>"""
 
 paths = f"""
 <section class="section" id="paths">
@@ -802,9 +826,9 @@ faq_html = "".join(f'<details class="faq reveal"><summary>{q}</summary><p>{a}</p
 
 course_jsonld = {
   "@context": "https://schema.org", "@type": "Course",
-  "name": "Professional Course in Financial Markets Trading and Analysis",
+  "name": "Professional Course in Financial Markets Trading and Analysis (Beginner to Intermediate)",
   "description": "A 6-month, three-level course in PSX, forex, gold, global indices, bonds and T-bills: analysis, risk control and rules-based strategy. Karachi classroom plus live online practicals.",
-  "provider": {"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL},
+  "provider": [{"@type": "Organization", "name": "MZE Digital (Pvt) Limited", "sameAs": SITE_URL}, {"@type": "Organization", "name": "Fatima Training and Consultancy Solutions"}],
   "inLanguage": ["en", "ur"],
   "hasCourseInstance": {"@type": "CourseInstance", "courseMode": ["onsite", "online"], "location": "Karachi, Pakistan",
                         "instructor": {"@type": "Person", "name": "Ertiza Abbas"}},
@@ -819,8 +843,10 @@ courses = head("Trading and Investment Course in Pakistan | MZE Digital",
     <div class="reveal">
       <span class="eyebrow">MZE Digital Training · Karachi &amp; online</span>
       <h1>Trade and invest like a professional. <em>Built for Pakistan.</em></h1>
+      <p class="course-title">Professional Course in Financial Markets Trading and Analysis <span>(Beginner to Intermediate)</span></p>
       <p class="lead">A 6-month programme that takes you from your first trade to a tested, rules-based strategy across PSX, forex, gold, global indices, bonds and T-bills. Taught by Ertiza Abbas, with 20 years in markets, strategy and analytics.</p>
       <div class="btn-row">{wa_btn(WA_REGISTER, "Register for the next batch")}{wa_btn(WA_CALL, "Book a one-to-one call", "btn btn--ghost")}</div>
+      {sbte_badge}
       <p class="hero-note">No tips. No signals. No get-rich-quick promises. A method you can test, and the risk control to protect your capital.</p>
     </div>
     <div class="hero-visual reveal">
@@ -839,6 +865,7 @@ courses = head("Trading and Investment Course in Pakistan | MZE Digital",
     </div>
   </div>
 </section>
+{recognition}
 {paths}
 
 <section class="section section--paper">
