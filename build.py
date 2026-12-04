@@ -29,6 +29,7 @@ ADDRESS_LINES = ["Suite #408, 4th Floor, Silver Trade Tower", "Off JS Bank, Bloc
                  "Gulshan-e-Iqbal, Karachi 75300", "Pakistan"]
 ADDRESS_HTML = "<br>".join(ADDRESS_LINES)
 PHONES = [("Pakistan", "+92 313 0721042", "+923130721042"), ("Singapore", "+65 9817 6016", "+6598176016")]
+COMPANY_LINKEDIN = "https://www.linkedin.com/company/145474005/"
 LINKS = {"LinkedIn": "https://www.linkedin.com/in/abbas-ertiza/", "GitHub": "https://github.com/ErtizaAbbas",
          "ORCID": "https://orcid.org/0009-0000-5529-1683"}
 
@@ -146,7 +147,7 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> MZE Digital (Pvt) Limited. All rights reserved.</span>
-      <span>{' &nbsp;·&nbsp; '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in LINKS.items())}</span>
+      <span><a href="{COMPANY_LINKEDIN}" target="_blank" rel="noopener">MZE Digital on LinkedIn</a> &nbsp;·&nbsp; {' &nbsp;·&nbsp; '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in LINKS.items())}</span>
     </div>
   </div>
 </footer>
@@ -346,13 +347,26 @@ def person_card(p):
             f'<span class="role">{p["role"]}</span><p>{p["bio"]}</p>{li}</div>')
 
 ORG_JSONLD = {
-  "@context": "https://schema.org", "@type": "Organization", "name": "MZE Digital (Pvt) Limited", "alternateName": "MZE Digital",
-  "url": SITE_URL, "logo": SITE_URL + "/assets/img/icon-512.png",
-  "description": "Strategy consultancy, coaching, professional training and technology for markets and growth.",
-  "address": {"@type": "PostalAddress", "streetAddress": "Suite #408, 4th Floor, Silver Trade Tower, Off JS Bank, Block 13-A, Gulshan-e-Iqbal",
-              "addressLocality": "Karachi", "postalCode": "75300", "addressCountry": "PK"},
+  "@context": "https://schema.org",
+  "@type": ["Organization", "EducationalOrganization"],
+  "@id": SITE_URL + "/#organization",
+  "name": "MZE Digital (Pvt) Limited",
+  "alternateName": "MZE Digital",
+  "url": SITE_URL + "/",
+  "logo": SITE_URL + "/assets/img/icon-512.png",
+  "image": SITE_URL + "/assets/img/og-image.png",
+  "description": "Strategy consultancy, coaching and mentorship, professional training, and data-driven technology for markets and growth. Registered with SECP and FBR, Pakistan. Parent company of KSE Sentinel.",
   "telephone": "+92-313-0721042",
+  "address": {"@type": "PostalAddress",
+              "streetAddress": "Suite #408, 4th Floor, Silver Trade Tower, Off JS Bank, Block 13-A, Gulshan-e-Iqbal",
+              "addressLocality": "Karachi", "addressRegion": "Sindh", "postalCode": "75300", "addressCountry": "PK"},
+  "areaServed": ["Pakistan", "Singapore", "South Korea"],
+  "contactPoint": [
+    {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+92-313-0721042", "areaServed": "PK", "availableLanguage": ["English", "Urdu"]},
+    {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+65-9817-6016", "areaServed": "SG", "availableLanguage": ["English"]}],
   "founder": {"@type": "Person", "name": "Ertiza Abbas", "jobTitle": "Founder & CEO", "sameAs": list(LINKS.values())},
+  "sameAs": [COMPANY_LINKEDIN, KSE_URL],
+  "knowsAbout": ["Capital markets", "Financial analysis", "Trading education", "Data science", "Data analytics", "Data warehousing", "Financial software development"],
 }
 if EMAIL:
     ORG_JSONLD["email"] = EMAIL
@@ -1054,7 +1068,7 @@ contact = head("Contact — MZE Digital", "Contact MZE Digital in Karachi or Sin
       <div class="contact-item"><div class="icon-box">{icon("pin")}</div><div><small>Head office</small><b>{ADDRESS_HTML}</b></div></div>
       {''.join(f'<div class="contact-item"><div class="icon-box">{icon("phone")}</div><div><small>{c} · call or WhatsApp</small><a href="tel:{t}">{n}</a> &nbsp;·&nbsp; <a href="https://wa.me/{t.lstrip("+")}" target="_blank" rel="noopener">WhatsApp</a></div></div>' for c, n, t in PHONES)}
       {email_item}
-      <div class="contact-item"><div class="icon-box">{icon("link")}</div><div><small>Online</small><a href="{LINKS['LinkedIn']}" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="{LINKS['GitHub']}" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="contact-item"><div class="icon-box">{icon("link")}</div><div><small>Online</small><a href="{COMPANY_LINKEDIN}" target="_blank" rel="noopener">MZE Digital on LinkedIn</a> &nbsp;·&nbsp; <a href="{LINKS['LinkedIn']}" target="_blank" rel="noopener">Ertiza Abbas</a> &nbsp;·&nbsp; <a href="{LINKS['GitHub']}" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
     <form class="form reveal" data-form{form_attrs}>
       <h3 style="margin-bottom:6px">Send us a message</h3>
