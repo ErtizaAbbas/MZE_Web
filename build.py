@@ -21,7 +21,7 @@ FORM_ENDPOINT = ""      # e.g. "https://formspree.io/f/xxxxxxx" — empty = fron
 NEWSLETTER_ENDPOINT = ""  # optional form endpoint for the newsletter box
 SUBSTACK_URL = ""       # e.g. "https://<your-publication>.substack.com" — Insights page + newsletter box link here
 KSE_URL = "https://www.kse-sentinel.com/"
-SBTE_LOGO = ""          # put the official SBTE logo file in assets/img/partners/ and set e.g. "assets/img/partners/sbte.png"
+SBTE_LOGO = "assets/img/partners/sbte.png"          # put the official SBTE logo file in assets/img/partners/ and set e.g. "assets/img/partners/sbte.png"
 SBTE_NOTIF = "SBTE/CCRD/2026/060"
 SBTE_DATE = "27 November 2026"            # KSE Sentinel public address, e.g. "https://kse-sentinel.com"
 
@@ -421,6 +421,7 @@ home = head("MZE Digital — Strategy, Skills & Technology",
 <section class="section--tight course-band">
   <div class="container">
     <a class="course-banner reveal" href="courses.html">
+      <div class="banner-seal"><img src="assets/img/partners/sbte.png" alt="Sindh Board of Technical Education logo"></div>
       <div><span class="eyebrow">New course · Karachi &amp; online</span>
         <h2>Professional Course in Financial Markets Trading and Analysis</h2>
         <p>Approved by the Sindh Board of Technical Education (SBTE) · MZE Digital in partnership with Fatima Training and Consultancy Solutions · 6 months · 3 certified levels · PSX, forex, gold, indices, bonds and T-bills.</p></div>
@@ -778,7 +779,7 @@ recognition = f"""
 <section class="section--tight recognition-wrap">
   <div class="container">
     <div class="recognition reveal">
-      <div class="recognition-logo">{sbte_logo_img}</div>
+      <div class="recognition-logo"><div class="seal">{sbte_logo_img}</div><span class="seal-label">SBTE approved</span><span class="seal-sub">Notification {SBTE_NOTIF}</span></div>
       <div>
         <span class="eyebrow">Government-recognised course</span>
         <h3>Approved by the Sindh Board of Technical Education</h3>

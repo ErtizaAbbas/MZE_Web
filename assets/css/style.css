@@ -649,3 +649,25 @@ select { background-image: linear-gradient(45deg, transparent 50%, var(--graphit
 @media (max-width: 620px) { .recognition { grid-template-columns: 1fr; text-align: left; } .recognition-logo { justify-content: start; } }
 .recognition-partners { color: var(--ink) !important; margin-bottom: 10px; }
 .sbte-badge span { display: block; }
+
+/* ---------- v1.6: SBTE seal presentation ---------- */
+.sbte-badge img { width: 54px; height: 54px; border-radius: 50%; background: #fff; padding: 2px; box-shadow: 0 0 0 2px var(--gold), 0 4px 12px rgba(22,23,26,.15); }
+.recognition { grid-template-columns: 230px 1fr; overflow: hidden; padding: 0; }
+.recognition > div:last-child { padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px) 0; }
+.recognition-logo { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 36px 20px;
+  background: var(--charcoal); position: relative; overflow: hidden; }
+.recognition-logo::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 14px, rgba(255,255,255,.04) 14px 16px); }
+.seal { position: relative; width: 150px; height: 150px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+  box-shadow: 0 0 0 4px var(--charcoal), 0 0 0 6px var(--gold), 0 18px 40px rgba(0,0,0,.35); margin-bottom: 14px; }
+.seal img { width: 136px; height: 136px; object-fit: contain; border-radius: 50%; }
+.seal-label { position: relative; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.seal-sub { position: relative; font-size: .68rem; color: #A9ACB0; letter-spacing: .04em; }
+@media (max-width: 620px) {
+  .recognition { grid-template-columns: 1fr; }
+  .recognition > div:last-child { padding: 26px; }
+}
+.seal-sub { text-align: center; }
+.course-banner { grid-template-columns: auto 1fr auto; }
+.banner-seal { width: 92px; height: 92px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--charcoal), 0 0 0 5px var(--gold); }
+.banner-seal img { width: 84px; height: 84px; border-radius: 50%; }
+@media (max-width: 900px) { .course-banner { grid-template-columns: 1fr; } }
