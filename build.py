@@ -1146,6 +1146,7 @@ contact = head("Contact — MZE Digital", "Contact MZE Digital in Karachi or Sin
         <p>Questions about the SBTE-approved trading course, batches, fees or the placement test? Call or WhatsApp any time, day or night.</p>
         <div class="btn-row"><a class="btn btn--primary" href="tel:{COURSE_LINE[1]}">Call now {ARROW}</a><a class="btn btn--ghost" href="https://wa.me/{COURSE_LINE[1].lstrip('+')}?text={_q('Assalam o Alaikum, I have a question about the trading course.')}" target="_blank" rel="noopener">WhatsApp</a></div></div>
       <div class="contact-item"><div class="icon-box">{icon("pin")}</div><div><small>Head office</small><b>{ADDRESS_HTML}</b></div></div>
+      <div class="contact-item"><div class="icon-box">{icon("pin")}</div><div><small>Singapore office</small><b>#11 Iqbal Avenue<br>Singapore 789454</b></div></div>
       {''.join(f'<div class="contact-item"><div class="icon-box">{icon("phone")}</div><div><small>{c} · call or WhatsApp</small><a href="tel:{t}">{n}</a> &nbsp;·&nbsp; <a href="https://wa.me/{t.lstrip("+")}" target="_blank" rel="noopener">WhatsApp</a></div></div>' for c, n, t in PHONES)}
       {email_item}
       <div class="contact-item"><div class="icon-box">{icon("link")}</div><div><small>Online</small><a href="{COMPANY_LINKEDIN}" target="_blank" rel="noopener">MZE Digital on LinkedIn</a> &nbsp;·&nbsp; <a href="{LINKS['LinkedIn']}" target="_blank" rel="noopener">Ertiza Abbas</a> &nbsp;·&nbsp; <a href="{LINKS['GitHub']}" target="_blank" rel="noopener">GitHub</a></div></div>
